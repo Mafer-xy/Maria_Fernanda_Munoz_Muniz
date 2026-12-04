@@ -56,6 +56,8 @@ El LED rojo encendido en la fotografía confirma que la placa recibe alimentaci�
 
 Finalmente integramos todo en el chasis. Los motorreductores quedan en sus soportes verdes a ambos lados, con las llantas hacia afuera. La protoboard con el ESP32 se fijó con cinta doble cara al frente de la base, y el portapilas va detrás. La parte trasera elevada del chasis aloja el portapilas y el interruptor, de modo que el peso queda atrás y cerca de la rueda de apoyo
 
+![carrito](../../imgs/carrito.png)
+
 ### Componentes del carrito
 | Pieza | Material | Cantidad | Función |
 |:---:|:---:|:---:|---|
