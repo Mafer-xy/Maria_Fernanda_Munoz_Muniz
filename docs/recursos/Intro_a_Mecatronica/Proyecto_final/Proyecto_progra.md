@@ -15,13 +15,28 @@
 - ⁠ESP32 DevKit (ESP32-WROOM-32, USB-C)
 - DroidCam
 - arUCO qr generator
-- ⁠Arduino IDE / PlatformIO con el núcleo ESP32 3.x
+- ⁠Arduino IDE / PlatformIO con el núcleo ESP32 3.
 - ⁠Módulo puente H TB6612FNG
 - Cable USB-C para cargar el programa
 
 ## Qué hice y qué pasó (evidencia)
 
+Aplicamos lo conosimientos de la clase pasada y lo aplicamos a unestro carrito, con el codigo final logramos que el qr se detecte y señale el punto del carro que queremos que toque la pelota.
+Utilizando la detección de color para detectar una pelota amarilla, a la cual le pudimos sacar un centro para despues darle un area.
+De igual manera le dimos una area de movimiento para que no salga de la cancha
+![Elit_ball](../../imgs/elit%20ball.jpeg)
 
+
+Señalamos ciertas variables en la camara que se calculan segun el qr, la pelota y la porteria, las cuales son:
+- el error del carro a la pelota y de la pelota a la porteria
+- El angulo actual del qr y el error angular en base acla pelota
+- la velocidad
+- La escala
+- Y si el carro debera ir a la pelota o a la cancha
+
+![Ball](../../imgs/detect%20ball.jpeg)
+
+**CODIGO FINAL**
 ```c
 #include <Arduino.h>
 
@@ -1115,9 +1130,9 @@ if __name__ == "__main__":
 
 ## Qué falló y cómo lo resolví
 
-•⁠  ⁠*Síntoma:* Se generaba mucho error en la parte de la velocidad angular
-•⁠  ⁠*Cómo lo encontré:* Al abanzar realizaba unas ondas muy pronunciadas 
-•⁠  ⁠*Solución:* Vajandole a la velosidad de giro, tomar en cuenta el delay de la camara y del avanze
+- ⁠*Síntoma:* Se generaba mucho error en la parte de la velocidad angular
+- ⁠*Cómo lo encontré:* Al abanzar realizaba unas ondas muy pronunciadas 
+- ⁠*Solución:* Vajandole a la velosidad de giro, tomar en cuenta el delay de la camara y del avanze
 
 ## Qué aprendí
 

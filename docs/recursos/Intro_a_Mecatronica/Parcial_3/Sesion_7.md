@@ -23,6 +23,7 @@ estado: borrador #borrador | completa
 
 ## Qué hice y qué pasó (evidencia)
 
+![teoria](../../imgs/pract7.jpeg)
 
 | Componente | Aporta | Si no se realiza bien causa | 
 |:---:|:---:|:---:|
