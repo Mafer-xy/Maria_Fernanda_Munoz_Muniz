@@ -27,7 +27,7 @@ Qué usé
 ## Qué hice y qué pasó (evidencia)
 
 
-**1. Diseño e impresión 3D del chasis**
+1. Diseño e impresión 3D del chasis**
 
 Para el chasis trabajamos en Onshape, dentro del documento "Carro final", y lo dividimos en tres piezas: los soportes de los motores, la base y la carcasa. Después laminamos las piezas en BambuLab y las imprimimos en PLA: verde para la base y para los soportes de los motores.
 
@@ -39,7 +39,7 @@ Por último, diseñamos la carcasa que cubre y protege la electrónica. Incluye 
 
 ![Chasis del carrito](../../imgs/Chasis%20final.jpeg)
 
-3. Alimentación de los motores
+2. Alimentación de los motores
 
 Para los motores usamos un portapilas 4AA, que entrega más corriente que una sola pila y ayuda a que el carrito se mueva con más rapidez y fuerza.
 
@@ -47,7 +47,7 @@ El encendido y apagado se hace con un interruptor simple. Está montado en un lu
 
 ![Intestinos del carrito](../../imgs/Intestinos%20de%20carrito.jpeg)
 
-4. Alimentación y conexiones del control
+3. Alimentación y conexiones del control
 
 El ESP32 se alimenta con una power bank de 5 V mediante un cable USB, independiente de los motores. Así los arranques de los motores no afectan al microcontrolador. El ESP32 está montado en una protoboard junto con el módulo controlador de motores, y se conectan con cables jumper.
 

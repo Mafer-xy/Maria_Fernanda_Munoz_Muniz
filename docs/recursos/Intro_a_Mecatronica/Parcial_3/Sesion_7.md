@@ -23,13 +23,20 @@ estado: borrador #borrador | completa
 
 ## Qué hice y qué pasó (evidencia)
 
-![teoria](../../imgs/pract7.jpeg)
+En esta clase aprendimos qué es el control PID y cómo se utiliza en la mecatrónica para controlar sistemas automáticos. Vimos que un controlador compara un valor deseado con el valor que está midiendo un sensor para calcular el error y decidir qué acción debe realizar.
+
+También conocimos los tres componentes del controlador PID: proporcional (P), integral (I) y derivativo (D). Nos enfocamos en el componente proporcional, que funciona dependiendo del tamaño del error: cuando el error es grande, la respuesta del sistema es mayor, y cuando es pequeño, la respuesta disminuye.
 
 | Componente | Aporta | Si no se realiza bien causa | 
 |:---:|:---:|:---:|
 | **P** | Rapidez, reacción directa al error | Oscilaciones, posible inestabilidad |
 | **I** | Elimina error permanente | Muy lento, mucho overshoot, integrador saturado |
 | **D** |Suaviza, "frena" el movimiento  | Muy sensible al ruido, respuesta nerviosa | 
+
+
+Tambien revisamos como aplicarlo al momento de utilizar el carrito
+![teoria](../../imgs/pract7.jpeg)
+
 
 ## Qué falló y cómo lo resolví
 

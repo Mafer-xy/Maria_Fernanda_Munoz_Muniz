@@ -1135,7 +1135,7 @@ if __name__ == "__main__":
 - ⁠*Solución:* Vajandole a la velosidad de giro, tomar en cuenta el delay de la camara y del avanze
 
 ## Qué aprendí
-
+Aprendi que al momento de programar algo para que actue por su propia cuenta, se tiene que tomar siempre en cuenta el error que inevitablemente va a cometer, para poder realizar calculos de antemano para que el codigo por su cuenta corrija los errores al momento de suceder
 
 
 ## Siguiente paso

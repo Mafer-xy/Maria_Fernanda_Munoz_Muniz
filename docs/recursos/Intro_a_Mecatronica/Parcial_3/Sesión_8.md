@@ -22,10 +22,11 @@ Enviar instrucciones al ESP32 mediante Bluetooth para controlar sus motores.
 - Qr de arUCO 6x6
 
 ## Qué hice y qué pasó (evidencia)
+Realizamos algunos codigos que problenian de simplemente detectar un qr
 
+Este codigo detecta el qr, dice su numero, lo enmarca y señala una esquina
 ```c
 #include <Arduino.h>
-
 
 import cv2
 
@@ -75,11 +76,12 @@ cap.release()
 cv2.destroyAllWindows()
 
 ```
-![qr](../../imgs/d)
+![qr](../../imgs/qr.png)
 
+
+Este codigo uncluye aparte sus cordenadas en el plano y le da un centro
 ```c
 #include <Arduino.h>
-
 
 import cv2
 import numpy as np
@@ -144,124 +146,9 @@ cv2.destroyAllWindows()
 
 
 ```
-![qr2](../../imgs/d)
+![qr2](../../imgs/qr2.png)
 
-```c
-#include <Arduino.h>
-
-#ERROR A PARTIR DEL CENTRO
-
-import cv2
-import numpy as np
-import time
-
-actual=time.time()
-
-#formula error
-'''
-Error = meta - donde estoy
-derivada= error - error_anterior
-'''
-mx=540
-my=340
-error_x=0
-error_y=0
-error_x_ant=0
-error_y_ant=0
-Kp=2
-Kd=1
-Ki=0.5
-anterior=time.time()
-integral_x=0
-integral_y=0
-
-qr_detector = cv2.QRCodeDetector()
-
-aruco_dict = cv2.aruco.getPredefinedDictionary(
-    cv2.aruco.DICT_6X6_50
-)
-aruco_detector = cv2.aruco.ArucoDetector(aruco_dict)
-
-cap = cv2.VideoCapture(0)
-
-while True:
-    ret, frame = cap.read()
-    if not ret:
-        break
-
-    # --- QR Code Detection ---
-    data, points, _ = qr_detector.detectAndDecode(frame)
-
-    if points is not None:
-        pts = points.reshape(4, 2)
-        cx, cy = np.mean(pts, axis=0).astype(int)## points[x][y]
-
-
-        cv2.circle(frame, (cx,cy), 5, (0,0,255), -1)
-
-
-        cv2.polylines(frame, [pts.astype(int)], True,
-                      (0, 255, 0), 2)
-
-        cv2.circle(frame, (cx, cy), 5, (0, 0, 255), -1)##punto central del qr
-
-        cv2.putText(frame, f"QR: ({cx}, {cy})",##texto
-                    (cx + 10, cy - 10),##donde quiero que este el texto
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, ##fuente,tamaño de letra
-                    (0, 255, 0), 2)
-
-    # --- ArUco Detection ---
-    corners, ids, _ = aruco_detector.detectMarkers(frame)
-
-    if ids is not None:
-        cv2.aruco.drawDetectedMarkers(frame, corners, ids)
-
-    for marker_id, corner in zip(ids.flatten(), corners):
-        pts = corner.reshape(4, 2)
-        #centro de mi arUco
-        cx, cy = np.mean(pts, axis=0).astype(int)
-        #error con respecto al centro
-        error_x=mx-cx
-        error_y=my-cy
-        #Saca el tiempo transcurrido entre cada iteracion para calcular la derivada
-        actual=time.time()
-        dif_tiempo=actual-anterior
-        anterior=actual
-        #calula la derivada
-        derivada_x=(error_x-error_x_ant)/dif_tiempo
-        derivada_y=(error_y-error_y_ant)/dif_tiempo
-        error_x_ant=error_x
-        error_y_ant=error_y
-        #calcula la integral
-        integral_x = integral_x + error_x * dif_tiempo
-        integral_y = integral_y + error_y * dif_tiempo
-        Vx=error_x*Kp + Kd*derivada_x + Ki*integral_x
-        Vy=error_y*Kp + Kd*derivada_y + Ki*integral_y
-
-        cv2.circle(frame, (mx, my), 5,
-                       (255, 0, 0), -1)
-
-        cv2.putText(frame, f"ID {marker_id}: ({cx}, {cy})",
-            (cx + 10, cy + 20),
-            cv2.FONT_HERSHEY_SIMPLEX, 0.5,
-            (255, 0, 0), 2)
-            
-        cv2.line(frame, (mx,my),(cx,cy), color=(255, 255, 0), thickness=2, lineType=cv2.LINE_AA) 
-
-    cv2.putText(frame,f"E_x: {error_x}, E_y: {error_y}", (10, 30),
-                cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 255), 2)
-
-    cv2.imshow("QR + ArUco Detector", frame)
-
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
-
-cap.release()
-cv2.destroyAllWindows()
-
-
-```
-![qr3](../../imgs/d)
+Este codigo detecta un centro en la camara y el centro de qr, generando una linea la cual es nuestro error
 ```c
 #include <Arduino.h>
 
@@ -351,8 +238,10 @@ cap.release()
 cv2.destroyAllWindows()
 
 ```
-![qr4](../../imgs/d)
+![qr4](../../imgs/qr4.png)
 
+
+Y epor ultimo este se encargo de sacar el angulo de error tomando en cuenta la linea de error, para despues calcular la velocidad de giro y el error angular
 ```c
 #include <Arduino.h>
 
@@ -524,7 +413,6 @@ bt.close()
 cv2.destroyAllWindows()
 
 ```
-![angulo](../../imgs/d)
 
 ## Qué falló y cómo lo resolví
 
