@@ -28,6 +28,7 @@ De igual manera le dimos una area de movimiento para que no salga de la cancha
 
 
 Señalamos ciertas variables en la camara que se calculan segun el qr, la pelota y la porteria, las cuales son:
+
 - el error del carro a la pelota y de la pelota a la porteria
 - El angulo actual del qr y el error angular en base acla pelota
 - la velocidad
@@ -37,8 +38,7 @@ Señalamos ciertas variables en la camara que se calculan segun el qr, la pelota
 ![Ball](../../imgs/detect%20ball.jpeg)
 
 **CODIGO FINAL**
-```c
-#include <Arduino.h>
+```python
 
 """Plantilla hecha en clase - version cancha 216 x 175 cm, camara a 2.30 m
 

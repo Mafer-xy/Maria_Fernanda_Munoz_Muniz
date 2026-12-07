@@ -9,11 +9,11 @@ estado: borrador #borrador | completa
 # Sesión 8 — Qr
 
 ## Qué debía lograr hoy
-- [✅]Identificar la posición y orientación del qr mediante una cámara y marcadores ArUco.
-- Utilizar OpenCV para detectar y seguir el movimiento del qr.
+- [✅] Identificar la posición y orientación del qr mediante una cámara y marcadores ArUco.
+- [✅] Utilizar OpenCV para detectar y seguir el movimiento del qr.
 - [✅] Calcular la diferencia entre la posición actual y la posición deseada.
 - [✅] Aplicar un controlador PID para corregir el movimiento del carro.
-Enviar instrucciones al ESP32 mediante Bluetooth para controlar sus motores.
+- [✅] Enviar instrucciones al ESP32 mediante Bluetooth para controlar sus motores.
 - [✅] Comprender cómo funciona un sistema de control de lazo cerrado.
 
 ## Qué usé
@@ -25,8 +25,7 @@ Enviar instrucciones al ESP32 mediante Bluetooth para controlar sus motores.
 Realizamos algunos codigos que problenian de simplemente detectar un qr
 
 Este codigo detecta el qr, dice su numero, lo enmarca y señala una esquina
-```c
-#include <Arduino.h>
+```python
 
 import cv2
 
@@ -80,8 +79,7 @@ cv2.destroyAllWindows()
 
 
 Este codigo uncluye aparte sus cordenadas en el plano y le da un centro
-```c
-#include <Arduino.h>
+```python
 
 import cv2
 import numpy as np
@@ -149,8 +147,7 @@ cv2.destroyAllWindows()
 ![qr2](../../imgs/qr2.png)
 
 Este codigo detecta un centro en la camara y el centro de qr, generando una linea la cual es nuestro error
-```c
-#include <Arduino.h>
+```python
 
 import cv2
 import numpy as np
@@ -242,8 +239,7 @@ cv2.destroyAllWindows()
 
 
 Y epor ultimo este se encargo de sacar el angulo de error tomando en cuenta la linea de error, para despues calcular la velocidad de giro y el error angular
-```c
-#include <Arduino.h>
+```python
 
 #ERROR A PARTIR DEL CENTRO
 
@@ -418,7 +414,7 @@ cv2.destroyAllWindows()
 
 - **Síntoma:** No se pudo descargar la version de python que permitia acceder a la camara
 - **Cómo lo encontré:** No me cargaba la camara
-- **Solución:** Descarque algo extra ya que mi computadora mac necesitava otros codigosa diferentes
+- **Solución:** Descarque algo extra ya que mi computadora mac necesitava otros codigos diferentes
 
 ## Qué aprendí
 Aprendí cómo utilizar una cámara para identificar la posición y orientación de un carrito mediante marcadores ArUco. También comprendí cómo funciona el controlador PID para corregir su movimiento y cómo enviar instrucciones al ESP32 mediante Bluetooth para lograr que el carrito llegue a un objetivo.
